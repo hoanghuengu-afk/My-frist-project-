@@ -1,0 +1,51 @@
+
+name: Build English Listening Maker for Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python (build machine only)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg
+        shell: pwsh
+        run: choco install ffmpeg --no-progress -y
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Build application
+        run: |
+          pyinstaller --noconfirm --clean --windowed --onedir --name EnglishListeningMaker --collect-all edge_tts --collect-all pydub main.py
+
+      - name: Include FFmpeg executables
+        shell: pwsh
+        run: |
+          $ffmpeg = (Get-Command ffmpeg.exe).Source
+          $ffprobe = (Get-Command ffprobe.exe).Source
+          Copy-Item $ffmpeg "dist/EnglishListeningMaker/ffmpeg.exe"
+          Copy-Item $ffprobe "dist/EnglishListeningMaker/ffprobe.exe"
+
+      - name: Package portable folder
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "dist/EnglishListeningMaker/*" -DestinationPath "EnglishListeningMaker_Windows_x64.zip"
+
+      - name: Upload Windows application
+        uses: actions/upload-artifact@v4
+        with:
+          name: EnglishListeningMaker-Windows-x64
+          path: EnglishListeningMaker_Windows_x64.zip
+          retention-days: 14
