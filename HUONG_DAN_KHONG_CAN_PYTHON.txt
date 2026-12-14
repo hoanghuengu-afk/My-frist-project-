@@ -1,0 +1,23 @@
+ENGLISH LISTENING MAKER – CÁCH TẠO BẢN WINDOWS KHÔNG CẦN CÀI PYTHON TRÊN MÁY CỦA BẠN
+
+Lưu ý: Gói hiện tại là SOURCE CODE. Muốn chạy không cần Python, cần tạo bản Windows EXE trên máy Windows build hoặc dịch vụ build Windows. File workflow trong .github/workflows/build-windows.yml giúp GitHub Actions làm việc này; Python chỉ được cài trên máy build, không cài trên máy bạn.
+
+CÁCH DÀNH CHO NGƯỜI DÙNG:
+1. Tải gói source ZIP và giải nén.
+2. Đưa thư mục dự án lên một repository GitHub (cần tài khoản GitHub).
+3. Mở repository > tab Actions.
+4. Chọn workflow "Build English Listening Maker for Windows".
+5. Chọn Run workflow và xác nhận.
+6. Chờ workflow hoàn tất màu xanh.
+7. Mở lần chạy đó, kéo xuống mục Artifacts và tải "EnglishListeningMaker-Windows-x64".
+8. Giải nén ZIP tải về.
+9. Mở EnglishListeningMaker.exe trong thư mục EnglishListeningMaker.
+10. Không cần cài Python trên máy sử dụng.
+
+LƯU Ý:
+- Đây là bản portable dạng thư mục, không phải Setup.exe cài đặt vào Windows.
+- Windows có thể hiện cảnh báo SmartScreen vì ứng dụng chưa được ký số. Chỉ chạy nếu bạn tin cậy source và gói build.
+- Online TTS cần Internet.
+- Offline TTS dùng pyttsx3 và giọng Windows; khả năng giọng đọc tùy máy.
+- Voice Cloning và phân tích audio mẫu chưa có trong MVP.
+- Nếu Windows chặn ứng dụng, không tắt bảo vệ hệ thống một cách tùy tiện; hãy kiểm tra nguồn file trước.
